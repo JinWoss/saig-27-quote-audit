@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict')
+const {blank,calc,seed,parse}=require('./engine.cjs')
+test('原核单台示例与大小写',()=>{const r=calc(blank());assert.equal(r.all,816878);assert.equal(r.upper,'人民币捌仟壹佰陆拾捌元柒角捌分');assert.deepEqual(r.issues,[])})
+test('五处错漏与原单',()=>{let d=blank();d.rows[0].w='9';d.rows[2].price='96';d.rows[5].q='38';d.rows.splice(4,1);d.rate='9';assert.equal(calc(d).issues.length,5);d.words='人民币零元整';d.amount='1';assert.equal(calc(d).issues.length,7)})
+test('2.5米与半分',()=>{let d=blank();d.rows=[{...d.rows[0],unit:'米',q:'2.5',price:'10'}];assert.equal(calc(d).sub,2500);d.rows[0].price='0.01';assert.equal(calc(d).sub,3);d.rows[0].q='-1';assert.equal(calc(d).valid,false)})
+test('面积与歧义',()=>{let r=parse('8米宽4米高的背景墙，桌面席卡50件，不要灯光',seed,[]);assert.equal(r.length,2);assert.deepEqual(r.map(x=>[x.w,x.h,x.q]),[['8','4','1'],['','','50']]);assert.equal(parse('做块地毯',seed,[])[0].w,'')})

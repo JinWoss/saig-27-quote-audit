@@ -1,6 +1,6 @@
 # 核单台 · 物料清单与报价复核
 
-SAIG 第 27 号作品。[单文件应用](index.html) 可通过 Download raw file 下载后用 Edge 或 Chrome 打开。无需登录，无需安装依赖。数据留在本浏览器。
+[点击打开独立演示](https://saig27-quote.dependablesnapdragon64.chatgpt.site)　·　[下载完整源码及单文件应用](https://saig27-quote.dependablesnapdragon64.chatgpt.site/source.zip)
 
 ![报价与差异定位](examples/mismatch.png)
 
@@ -16,3 +16,4 @@ SAIG 第 27 号作品。[单文件应用](index.html) 可通过 Download raw fil
 ## 运行与测试
 
 使用 Node.js 24，在本目录运行 npm install、npm test、npm run build。生成的 index.html 支持静态部署。engine.cjs 包含定点核价和差异计算，storage.ts 包含本地存储和 Excel 处理。快速拆单按关键词匹配，规格和单价须人工复核。示例结果不代表现场评分。依赖许可见 THIRD_PARTY_NOTICES.txt。
+
